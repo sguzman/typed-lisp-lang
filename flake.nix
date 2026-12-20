@@ -10,12 +10,9 @@
     rscodeProfile.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, rscodeProfile, ... }:
+  outputs = { rscodeProfile, ... }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-      };
       rscodeV = rscodeProfile.packages.${system}.rscode-v;
     in {
       packages.${system}.rscode-v = rscodeV;
@@ -25,20 +22,6 @@
         program = "${rscodeV}/bin/rscode-v";
       };
 
-      devShells.${system}.default = pkgs.mkShell {
-        packages = with pkgs; [
-          vlang
-          gcc
-          gdb
-          pkg-config
-          git
-          alejandra
-          nixd
-        ];
-
-        shellHook = ''
-          echo "Typed Lisp bootstrap environment ready."
-        '';
-      };
+      devShells.${system}.default = rscodeProfile.devShells.${system}.default;
     };
 }

@@ -28,8 +28,9 @@ the current plan; it does not prevent a later documented revision.
 - **Status:** Decided
 - **Decision:** Pin project dependencies and expose a `nix develop` shell.
 - **Reason:** Reproducible tools are part of the requested workflow.
-- **Consequence:** Toolchain updates are reviewed through the flake inputs and
-  lock file.
+- **Consequence:** The project reuses the pinned `v-basics` development shell,
+  including its packaged Fish environment and shell startup behavior.
+  Toolchain updates are reviewed through the flake inputs and lock file.
 
 ## DEC-004 — Reuse the existing V RSCode profile
 

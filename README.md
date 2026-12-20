@@ -18,7 +18,7 @@ and what is still undecided.
 From the repository root, enter the pinned development environment:
 
 ```sh
-nix develop "path:$PWD"
+nix develop
 ```
 
 Run the bootstrap stub:
@@ -30,7 +30,7 @@ v run src
 Open this project in the V-configured RSCode profile:
 
 ```sh
-nix run "path:$PWD#rscode-v" -- .
+nix run .#rscode-v -- .
 ```
 
 The `rscode-v` app reuses the V profile from the inspected `v-basics` commit,
@@ -41,12 +41,13 @@ flake input. You can also launch the profile directly:
 nix run github:sguzman/v-basics#rscode-v -- .
 ```
 
-The `path:$PWD` form includes the new flake files even before Git tracks them.
-After `flake.nix` and `flake.lock` are tracked, the usual shorter forms work:
-`nix develop` and `nix run .#rscode-v -- .`.
+The `nix develop` shell directly reuses the pinned `v-basics` development
+shell. It opens the same packaged Fish environment, including Starship,
+McFly with fuzzy/Vim settings, fzf, zoxide, `fd`, eza/`exa`, `nom`, and the V,
+C, Nix, and formatting tools. Fish loads your usual home configuration. For a
+single noninteractive command, use `nix develop --command v version`.
 
-The project shell and the editor profile pin Nix dependencies through their
-flake locks. Entering `nix develop` does not launch the editor. The profile
+Launching RSCode is separate from entering the shell. The pinned profile
 provides V, VLS, formatting, Nix editing, and native debugging support. The
 current flake outputs target `x86_64-linux`, matching the upstream profile.
 

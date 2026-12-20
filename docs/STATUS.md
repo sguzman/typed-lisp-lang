@@ -13,8 +13,8 @@ editor-profile integration, and a documentation set.
 - `src/main.v` prints a bootstrap message and states that the compiler stages
   do not exist yet.
 - `v.mod` defines the V module.
-- `flake.nix` defines a pinned Nix development shell and exposes the RSCode V
-  launcher from the pinned `v-basics` flake input.
+- `flake.nix` reuses the pinned `v-basics` Fish development shell and exposes
+  its RSCode V launcher.
 - `.vscode/` provides run, check, vet, format, and debug task definitions.
 - `docs/` records the proposed design, architecture, feature inventory,
   roadmap, decisions, and future questions.

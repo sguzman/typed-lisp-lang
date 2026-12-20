@@ -8,7 +8,7 @@ condition has been checked and the evidence is recorded.
 | ID | Feature | Status | Initial acceptance condition |
 | --- | --- | --- | --- |
 | BOOT-001 | V implementation entry point | Implemented | `v run src` prints the bootstrap message |
-| BOOT-002 | Pinned Nix development environment | Implemented | `nix develop` exposes V, C toolchain, and Nix editor tools |
+| BOOT-002 | Pinned Nix development environment | Implemented | `nix develop` opens the same Fish shell and tools as pinned `v-basics` |
 | BOOT-003 | Reusable RSCode V profile | Implemented | `nix run .#rscode-v -- .` opens this workspace with the V profile |
 | LANG-001 | S-expression based syntax | Decided | A written grammar covers the accepted core forms |
 | LANG-002 | Readable modern form names | Proposed | Keyword and identifier conventions are specified |
