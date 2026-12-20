@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "vlanguage.vscode-vlang",
+    "vadimcn.vscode-lldb",
+    "bbenoist.nix",
+    "jnoortheen.nix-ide",
+    "kamadorueda.alejandra"
+  ]
+}

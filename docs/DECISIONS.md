@@ -1,0 +1,72 @@
+# Decision log
+
+Record choices that shape implementation. “Decided” means the choice guides
+the current plan; it does not prevent a later documented revision.
+
+## DEC-001 — Implement the compiler in V
+
+- **Status:** Decided
+- **Decision:** Write the language implementation and compiler in V.
+- **Reason:** This is the implementation language selected for this project.
+- **Consequence:** The initial toolchain and editor setup must provide V, VLS,
+  formatting, and native debugging.
+
+## DEC-002 — Use C as the initial output backend
+
+- **Status:** Decided
+- **Decision:** The first execution route is to emit C, compile it, and run the
+  resulting executable.
+- **Reason:** It offers a direct path to native executables while allowing
+  the project to postpone machine-code generation and register allocation.
+- **Consequence:** The typed IR should not be defined as C syntax. Runtime
+  layout, memory behavior, ABI, and compiler invocation remain open.
+- **Revisit when:** the language's runtime requirements make C an awkward fit,
+  or another backend better serves the project's goals.
+
+## DEC-003 — Use a Nix flake for the development environment
+
+- **Status:** Decided
+- **Decision:** Pin project dependencies and expose a `nix develop` shell.
+- **Reason:** Reproducible tools are part of the requested workflow.
+- **Consequence:** Toolchain updates are reviewed through the flake inputs and
+  lock file.
+
+## DEC-004 — Reuse the existing V RSCode profile
+
+- **Status:** Decided
+- **Decision:** Expose the published `v-basics` RSCode profile as this
+  project's `rscode-v` app, pinned to revision
+  `b7609706b79ad2e15972c2402ab656aebbbd574f` in `flake.lock`.
+- **Reason:** The V profile already packages the V compiler, VLS, extensions,
+  and launcher for arbitrary V project directories.
+- **Consequence:** Profile updates are controlled by the flake lock. The
+  profile can be launched directly from GitHub for other V projects too.
+
+## DEC-005 — Preserve a modular compiler pipeline
+
+- **Status:** Proposed
+- **Decision under consideration:** Separate reading, expansion, lowering,
+  type checking, typed IR, and backends.
+- **Reason:** This protects the language front end from changes to the initial
+  C target and keeps source spans available for diagnostics.
+- **Open point:** Choose concrete representations only as the first stage is
+  implemented.
+
+## DEC-006 — Choose the core type system after guided design
+
+- **Status:** Proposed
+- **Decision under consideration:** Select between Hindley–Milner inference,
+  bidirectional type checking, or a deliberately smaller alternative.
+- **Reason:** The project wants strong static typing, while the desired amount
+  of inference and advanced features has not been specified.
+- **Open point:** Decide the required annotation burden, polymorphism, and
+  diagnostic behavior before committing to an algorithm.
+
+## DEC-007 — Decide macro phase and hygiene after core typing
+
+- **Status:** Proposed
+- **Decision under consideration:** Evaluate syntactic expansion before type
+  checking as the likely first macro model.
+- **Reason:** It may let macros lower to a single checked core language.
+- **Open point:** Define hygiene, provenance, compile-time evaluation, and
+  whether macros belong in the first language version.

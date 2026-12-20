@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/build": true,
+    "**/result": true,
+    "**/result-*": true
+  },
+  "[v]": {
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  }
+}
