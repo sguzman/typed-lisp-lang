@@ -53,6 +53,10 @@ debugging. No choice is made here.
 
 ## Current implementation boundary
 
-At bootstrap, `src/main.v` only prints that the compiler is not implemented.
-There is no lexer, AST, intermediate representation, type checker, code
-generator, runtime, or compilation command.
+The V module layout lives in [CODE-ORGANIZATION.md](CODE-ORGANIZATION.md).
+Its `compiler`, `source`, `reader`, `typecheck`, `ir`, and `cgen` modules are
+empty organizational stubs. The `ir` folder preserves an architectural seam
+without requiring that a specific IR be adopted. At bootstrap, `src/main.v`
+only prints that the compiler is not implemented. There is no lexer, AST,
+intermediate representation, type checker, code generator, runtime, or
+compilation command.

@@ -5,11 +5,15 @@ candidate, not an implementation commitment. Move an item to **In progress**
 only when work starts; move it to **Verified** only when its acceptance
 condition has been checked and the evidence is recorded.
 
+“Scaffolded” means a location or documentation stub exists, but there is no
+working feature behavior.
+
 | ID | Feature | Status | Initial acceptance condition |
 | --- | --- | --- | --- |
 | BOOT-001 | V implementation entry point | Implemented | `v run src` prints the bootstrap message |
 | BOOT-002 | Pinned Nix development environment | Implemented | `nix develop` opens the same Fish shell and tools as pinned `v-basics` |
 | BOOT-003 | Reusable RSCode V profile | Implemented | `nix run .#rscode-v -- .` opens this workspace with the V profile |
+| BOOT-004 | Provisional V module layout | Scaffolded | Module boundaries and import paths are documented; package files contain no language implementation |
 | LANG-001 | S-expression based syntax | Decided | A written grammar covers the accepted core forms |
 | LANG-002 | Readable modern form names | Proposed | Keyword and identifier conventions are specified |
 | LANG-003 | Source locations on syntax nodes | Proposed | Parser retains spans and diagnostics identify source ranges |

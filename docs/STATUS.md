@@ -19,6 +19,13 @@ editor-profile integration, and a documentation set.
 - `docs/` records the proposed design, architecture, feature inventory,
   roadmap, decisions, and future questions.
 
+## Scaffolded, not implemented
+
+- `typed_lisp/` has module stubs for compiler coordination, source input,
+  reading, type checking, a possible IR boundary, and C output. The stubs have
+  no APIs or runtime behavior; see
+  [CODE-ORGANIZATION.md](CODE-ORGANIZATION.md).
+
 ## Not implemented
 
 - Source lexer, reader, or parser.
@@ -27,6 +34,10 @@ editor-profile integration, and a documentation set.
 - Typed intermediate representation.
 - C code generator, runtime, or compile-and-run command.
 - Language formatter, REPL, module system, or package manager.
+
+The `reader`, `typecheck`, and `cgen` directories name intended work areas;
+they do not mean those stages are implemented. The `ir` directory is only a
+possible seam, not an accepted representation design.
 
 ## Design decisions still needed
 

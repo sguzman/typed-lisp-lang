@@ -9,6 +9,7 @@ choices.
 | [VISION.md](VISION.md) | Goals, constraints, and scope of the project |
 | [LANGUAGE-SKETCH.md](LANGUAGE-SKETCH.md) | Provisional surface syntax and type-system ideas |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Proposed compiler stages and their boundaries |
+| [CODE-ORGANIZATION.md](CODE-ORGANIZATION.md) | Provisional V module tree and boundaries of its stubs |
 | [FEATURES.md](FEATURES.md) | Feature inventory with status and acceptance notes |
 | [ROADMAP.md](ROADMAP.md) | Staged work and completion conditions |
 | [STATUS.md](STATUS.md) | Evidence-based snapshot of what exists now |
@@ -19,6 +20,7 @@ choices.
 
 - **Idea** — an option worth recording, without a commitment.
 - **Proposed** — a candidate direction that needs design or user review.
+- **Scaffolded** — a location or documentation stub exists, without working behavior.
 - **Decided** — selected for the current plan; revisit only with a reason.
 - **In progress** — implementation or design work has started.
 - **Implemented** — code or documentation for the item exists.

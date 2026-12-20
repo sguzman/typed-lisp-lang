@@ -9,6 +9,7 @@ the implementation.
 **Goal:** make the project easy to enter and keep the initial design record.
 
 - V compiler stub and module manifest.
+- Provisional V module layout with documentation-only stubs.
 - Nix flake with a pinned V/C development shell.
 - Reuse the existing V RSCode profile.
 - Vision, design sketch, architecture, feature list, decisions, questions, and

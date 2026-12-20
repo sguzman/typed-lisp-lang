@@ -53,9 +53,13 @@ current flake outputs target `x86_64-linux`, matching the upstream profile.
 
 ## Repository map
 
-- `src/` — V implementation; currently only the bootstrap entry point.
-- `docs/` — vision, design sketch, architecture, decisions, roadmap, status,
-  feature tracking, and questions to guide later design sessions.
+- `src/` — bootstrap entry point, still only a message-printing stub.
+- `typed_lisp/` — provisional V module scaffold for compiler coordination,
+  source handling, reading, type checking, a possible IR boundary, and C
+  output. These directories do not implement language stages.
+- `docs/` — vision, design sketch, architecture, code organization, decisions,
+  roadmap, status, feature tracking, and questions to guide later design
+  sessions.
 - `.vscode/` — project tasks and launch settings for the reusable RSCode V
   profile.
 - `flake.nix` — pinned Nix development shell and `rscode-v` launcher.
@@ -63,10 +67,12 @@ current flake outputs target `x86_64-linux`, matching the upstream profile.
 
 ## Project state
 
-This repository is at bootstrap stage. There is no language reader, parser,
-macro expander, type checker, C emitter, runtime, or language test suite yet.
+This repository is at bootstrap stage. The module files under `typed_lisp/`
+are organizational stubs only; there is no language reader, parser, macro
+expander, type checker, C emitter, runtime, or language test suite yet.
 The docs use explicit status labels so that proposals and future work are not
 mistaken for implemented behavior.
 
-Read [docs/README.md](docs/README.md) for the documentation map, then
-[docs/STATUS.md](docs/STATUS.md) for the current checkpoint.
+Read [docs/README.md](docs/README.md) for the documentation map,
+[docs/CODE-ORGANIZATION.md](docs/CODE-ORGANIZATION.md) for the V module map,
+then [docs/STATUS.md](docs/STATUS.md) for the current checkpoint.
