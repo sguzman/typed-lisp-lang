@@ -4,6 +4,8 @@ An experimental, statically typed Lisp-like language. The compiler is being
 implemented in V. The current bootstrap is only a runnable V stub; it does not
 parse or compile programs yet.
 
+The project is licensed under the MIT License; see [LICENSE](LICENSE).
+
 The working direction is S-expression syntax with modern, readable forms and a
 first code-generation target of C. C is an initial backend choice, not a
 promise that the language will always use it. The language name, grammar, type

@@ -70,3 +70,10 @@ the current plan; it does not prevent a later documented revision.
 - **Reason:** It may let macros lower to a single checked core language.
 - **Open point:** Define hygiene, provenance, compile-time evaluation, and
   whether macros belong in the first language version.
+
+## DEC-008 — License the project under MIT
+
+- **Status:** Decided
+- **Decision:** Use the MIT License for the project.
+- **Consequence:** The repository includes the license text and declares
+  `MIT` in `v.mod`.

@@ -58,7 +58,7 @@ examples, and update the decision log when the user chooses a direction.
 - What should the first example demonstrate: functions, ADTs, pattern
   matching, generic collections, or C interoperability?
 - How should modules and external dependencies be organized?
-- Which license and distribution model should the project use?
+- What distribution model should the project use?
 
 ## Suggested first session
 
