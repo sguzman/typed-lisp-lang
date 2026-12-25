@@ -19,7 +19,7 @@ working feature behavior.
 | LANG-003 | Source locations on syntax nodes | Proposed | Parser retains spans and diagnostics identify source ranges |
 | LANG-004 | Literal and collection syntax | Proposed | Literal forms and collection delimiters are specified and parsed |
 | TYPE-001 | Static type checking | Decided | Well-typed examples pass and documented ill-typed examples fail |
-| TYPE-002 | Explicit typing and inference policy | In progress | Explicit, strict baseline chosen; annotation rules and future inference are specified with examples |
+| TYPE-002 | Explicit typing policy | Decided | Explicit typing policy selected; declaration and checking rules still need specification |
 | TYPE-003 | Product types / records | Proposed | Construction, field access, and type errors are specified |
 | TYPE-004 | Sum types / ADTs | Proposed | Constructors and representation rules are specified and checked |
 | TYPE-005 | Generic types and functions | Proposed | Type parameter scope and application are specified and checked |
@@ -48,4 +48,4 @@ working feature behavior.
 - Most language features remain proposals. Do not infer that a Gemini example
   is part of the accepted grammar.
 
-The explicit, strict baseline is recorded in DEC-006. Bracketed binding, return-arrow, and generic signature syntax are proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
+DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
