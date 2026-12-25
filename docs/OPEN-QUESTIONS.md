@@ -34,7 +34,7 @@ examples, and update the decision log when the user chooses a direction.
 
 ## 4. What runtime behavior matters?
 
-- Immutable values are preferred. How should functional updates work, and is explicit mutation needed?
+- With fixed-length immutable vectors selected, what update syntax and bounds behavior should be used?
 - What should users expect for memory ownership and reclamation?
 - Are closures, recursion, tail calls, and first-class functions core needs?
 - Should generated executables be self-contained, or may they depend on a
