@@ -81,3 +81,23 @@ No macro system or macro phase is decided yet.
 
 Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) to work through these in small,
 guided decisions rather than treating this draft as a specification.
+
+## Explicit typing and bracketed bindings
+
+The current direction is explicit, strict static typing for the first version, with room to evolve. The annotation rules and syntax below remain candidates for review.
+
+```lisp
+(fn add [[a Int] [b Int]] -> Int
+  (+ a b))
+
+(let [answer Int] (add 20 22))
+
+(fn identity [T] [[x T]] -> T
+  x)
+```
+
+A typed binding pairs a name with its type. The outer brackets group value parameters, and the arrow introduces the result type. In the generic example, `[T]` introduces a type parameter in the signature. These examples are not accepted grammar. Whether local bindings always require annotations and whether calls require explicit type arguments remain open.
+
+An alternative result spelling is `(fn add [[a Int] [b Int]] Int (+ a b))`. The arrow makes the result easier to identify when signatures grow. Compare both forms before fixing the grammar.
+
+For an initial generic design, consider first-order type parameters and a small set of generic data types and functions. Checking generic definitions once and specializing at use sites is one possible C-backend strategy. Specialization can increase compilation time and output size as distinct instantiations grow. Measure those costs on representative programs before choosing a backend strategy. Runtime representation and separate compilation remain open.
