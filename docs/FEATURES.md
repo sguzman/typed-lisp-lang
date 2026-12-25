@@ -26,6 +26,8 @@ working feature behavior.
 | TYPE-006 | Exhaustive pattern matching | Proposed | Missing and redundant cases are diagnosed |
 | TYPE-007 | Option and Result types | Proposed | Error/absence behavior is specified without implicit null |
 | TYPE-008 | Mutation and memory model | Proposed | Observable aliasing, mutation, and reclamation rules are documented |
+| TYPE-009 | Basic scalar types | Proposed | Literal types, arithmetic, text behavior, and errors are specified |
+| TYPE-010 | Immutable lists | Proposed | Element typing, construction, and operations are specified and checked |
 | MACRO-001 | Syntactic macros | Proposed | Expansion phase, source mapping, and hygiene behavior are specified |
 | MOD-001 | Modules and imports | Proposed | Module names, visibility, and compilation boundaries are specified |
 | COMP-001 | Lexer and reader/parser | Proposed | Valid forms parse and malformed input gets span-based diagnostics |
@@ -48,4 +50,4 @@ working feature behavior.
 - Most language features remain proposals. Do not infer that a Gemini example
   is part of the accepted grammar.
 
-DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
+[The core types proposal](CORE-TYPES-PROPOSAL.md) describes the candidate scalar and list types. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
