@@ -103,3 +103,10 @@ the current plan; it does not prevent a later documented revision.
 - **Status:** Decided
 - **Decision:** Vector indices start at zero. For length `n`, valid indices satisfy `0 <= i < n`. Reads and functional updates require bounds checks.
 - **Open point:** Define the error behavior for invalid indices and whether provably invalid constant indices are rejected during compilation. Indexing syntax remains open.
+
+## DEC-013 — Add function argument conditions
+
+- **Status:** Proposed
+- **Direction:** Provide an `assumes` clause for conditions on function arguments.
+- **Proposed behavior:** Check Boolean preconditions at compile time when their truth is established by simple evaluation. Check at runtime when the outcome is unknown.
+- **Open point:** Final syntax, allowed expressions, and failure behavior remain open. See the [contracts proposal](CONTRACTS-PROPOSAL.md).
