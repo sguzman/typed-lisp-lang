@@ -55,13 +55,13 @@ the current plan; it does not prevent a later documented revision.
 
 ## DEC-006 — Choose the core type system after guided design
 
-- **Status:** Proposed
+- **Status:** Partially decided
+- **Decision:** Start with explicit, strict static typing. Revisit inference as the language evolves.
 - **Decision under consideration:** Select between Hindley–Milner inference,
   bidirectional type checking, or a deliberately smaller alternative.
 - **Reason:** The project wants strong static typing, while the desired amount
   of inference and advanced features has not been specified.
-- **Open point:** Decide the required annotation burden, polymorphism, and
-  diagnostic behavior before committing to an algorithm.
+- **Open point:** Specify which bindings require annotations, how generic arguments are supplied, and what limited checking or inference is appropriate before committing to an algorithm.
 
 ## DEC-007 — Decide macro phase and hygiene after core typing
 
@@ -78,3 +78,11 @@ the current plan; it does not prevent a later documented revision.
 - **Decision:** Use the MIT License for the project.
 - **Consequence:** The repository includes the license text and declares
   `MIT` in `v.mod`.
+
+## DEC-009 — Typed binding and generic syntax candidates
+
+- **Status:** Proposed
+- **Proposal:** Use a bracketed name/type pair such as `[a Int]` or `[b Bool]` for typed bindings. A parameter list could contain pairs, as in `[[a Int] [b Int]]`.
+- **Return type candidate:** An arrow after the parameter list, as in `(fn add [[a Int] [b Int]] -> Int (+ a b))`.
+- **Generic candidate:** An explicit type-parameter list before the value parameters, as in `(fn identity [T] [[x T]] -> T x)`. Generic types are desired for exploration; exact syntax and implementation are open.
+- **Open point:** Review readability, disambiguation, generic argument passing, and compilation strategy before accepting these forms. Brackets here denote syntax groups and do not settle runtime collection syntax.
