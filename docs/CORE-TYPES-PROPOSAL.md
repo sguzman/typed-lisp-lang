@@ -1,64 +1,42 @@
-# Core types proposal
+# Core types
 
-This is a design proposal for review. The selected baseline is static, strict, fully explicit typing. The types and syntax below remain open for approval and have no implementation yet.
+The initial type set has been selected. Types remain static, strict, and fully explicit. No compiler implementation exists for these types yet.
 
-## Basic types
+## Selected types
 
-| Type | Proposed meaning | Examples |
+| Type | Role | Details still open |
 | --- | --- | --- |
-| `Int` | Signed 64-bit integer with checked arithmetic | `0`, `42`, `-7` |
-| `Bool` | Exactly two values | `true`, `false` |
-| `Float` | IEEE 754 binary64 floating-point value | `0.0`, `3.14` |
-| `String` | Immutable Unicode text, stored as UTF-8 | `""`, `"hello"` |
-| `Unit` | A single value for operations with no useful result | `unit` |
+| `Int` | Integer | Width, signedness, overflow and division behavior |
+| `Float` | Floating-point number | Width, rounding and exceptional values |
+| `Bool` | Boolean | Literal spelling is proposed as `true` and `false` |
+| `String` | Text | Encoding, representation and indexing |
+| `Char` | Character | Whether a character is a Unicode scalar value, and literal syntax |
+| `(Vector T)` | Indexed sequence of elements of type `T` | Length changes, mutation, bounds behavior and representation |
 
-A separate `Char` type can wait until character literals and text operations have a concrete use. If added, a Unicode scalar value is the proposed meaning.
+## Numeric and text proposals
 
-## Numeric behavior
+- Consider signed 64-bit integers with checked overflow and binary64 floating point.
+- Require explicit conversions between integer and floating-point values. Conversion and exceptional-value behavior need specification.
+- Consider UTF-8 for strings and Unicode scalar values for characters. Specify how text operations handle byte offsets and character boundaries.
 
-- Integer literals have type `Int` when within range. Reject out-of-range literals during checking.
-- Integer overflow is an error. Diagnose constant overflow when detectable and report a runtime failure for overflow during execution.
-- Integer division truncates toward zero. Division by zero and the minimum signed integer divided by negative one fail.
-- Float arithmetic follows binary64 behavior, including infinities and NaN. Exact comparison and floating-point exception rules still need a specification.
-- Do not implicitly convert between `Int` and `Float`. Introduce explicit conversions with defined failure and rounding behavior when needed.
+## Vectors
 
-## Lists
+The user selected indexed arrays for the initial collection type. A vector has a declared element type, and all elements must match it. Empty vectors also have an explicit element type.
 
-`(List T)` denotes a homogeneous, immutable, singly linked list of values of type `T`. An empty list carries its element type. Lists may be nested.
-
-Candidate literal syntax supplies the element type explicitly.
+The following syntax is illustrative and remains open for review.
 
 ```lisp
-(let [numbers (List Int)] (list Int 1 2 3))
-(let [empty (List Bool)] (list Bool))
-(let [groups (List (List Int))]
-  (list (List Int) (list Int 1 2) (list Int 3)))
+(let [numbers (Vector Int)] (vector Int 10 20 30))
+(let [flags (Vector Bool)] (vector Bool true false))
+(let [empty (Vector Int)] (vector Int))
+(let [rows (Vector (Vector Int))]
+  (vector (Vector Int) (vector Int 1 2) (vector Int 3 4)))
 ```
 
-A mixed list such as `(list Int 1 true)` is rejected. `(List Int)` and `(List Bool)` are distinct types.
+A vector containing both `Int` and `Bool` values is rejected when its element type is `Int`. A built-in parameterized vector type can be supported without committing to user-defined generic functions.
 
-Candidate operations include constructing an empty list, prepending an element, and inspecting the empty and nonempty cases. Pattern syntax and the exact operation names remain open. Prepending and accessing the first element can be constant time. Indexed access requires traversal.
+Consider zero-based indexing and checked bounds. Decide whether vectors have fixed length or can grow, whether element updates mutate or produce a new vector, and how out-of-bounds access is reported. A growable vector and a fixed-size array have different length guarantees. Memory management and the C representation remain open.
 
-The built-in `List` type constructor can be supported without user-defined generic functions. Memory management and the C representation remain undecided.
+## Outside the initial selection
 
-## Other compound types
-
-| Type | Proposed role | Scope |
-| --- | --- | --- |
-| `(Pair A B)` | Two values with independently specified types | Candidate |
-| `(Option T)` | A present value or absence | Candidate |
-| `(Result T E)` | Success or an error value | Candidate |
-| Records | Named fields with declared types | Candidate |
-| Enums | Alternatives with declared payloads | Candidate |
-| Function types | Parameter and result types for callable values | Candidate |
-| Vectors and maps | Indexed sequences and key/value collections | Deferred until needed |
-
-These type spellings are illustrative. User-defined generics, function type syntax, construction, pattern matching, and runtime representation need separate decisions.
-
-## Decisions for review
-
-1. Use signed 64-bit checked integers as the default `Int`.
-2. Use binary64 for `Float` with explicit numeric conversions.
-3. Include `Bool`, immutable `String`, and `Unit` in the initial set.
-4. Use homogeneous immutable linked lists for `List`, with explicit element types at construction.
-5. Decide whether `Pair`, `Option`, and `Result` belong in the first implementation.
+`Unit`, linked lists, pairs, options, results, and maps are outside the selected initial set. They can be reconsidered later. Records, enums, function types and user-defined generics remain separate design decisions.
