@@ -37,17 +37,17 @@ A vector containing both `Int` and `Bool` values is rejected when its element ty
 
 Vectors have fixed length after creation. Their length may be chosen at runtime.
 
-The proposed default is immutable values. An update would return a new vector of the same length, leaving the original unchanged. This rule would also apply to nested vectors. The exact update syntax and whether any explicit mutation facility is needed remain open.
+Vectors are immutable. An update returns a new vector of the same length, leaving the original unchanged. This rule also applies to nested vectors. Bindings are immutable in the initial language. The exact update syntax remains open.
 
 ```lisp
 (let [original (Vector Int)] (vector Int 10 20 30))
 (let [changed (Vector Int)] (updated original 1 99))
-;; Proposed behavior
+;; Intended behavior
 ;; original remains [10, 20, 30]
 ;; changed contains [10, 99, 30]
 ```
 
-Consider zero-based indexing with bounds checks. The behavior of an out-of-bounds access remains to be specified.
+Zero-based indexing with bounds checks is proposed. The behavior of an out-of-bounds access remains to be specified.
 
 An initial contiguous implementation could share storage on reads and copy the element buffer on update. This gives constant-time indexing and linear-time updates. Construction can initialize fresh storage internally before exposing the vector. Memory management and the C representation remain open.
 
