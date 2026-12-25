@@ -90,10 +90,16 @@ the current plan; it does not prevent a later documented revision.
 - **Status:** Decided
 - **Decision:** Start with `Int`, `Float`, `Bool`, `String`, `Char`, and `Vector`.
 - **Collection direction:** Use indexed arrays as the initial collection. Linked lists are outside the initial selection.
-- **Open point:** Numeric widths and behavior, character and string representation, vector length and mutation rules, indexing, and literal syntax still need specification. See [core types](CORE-TYPES-PROPOSAL.md).
+- **Open point:** Numeric widths and behavior, character and string representation, and literal syntax still need specification. Vector semantics are recorded in DEC-011 and DEC-012. See [core types](CORE-TYPES-PROPOSAL.md).
 
 ## DEC-011 — Use fixed-length immutable vectors
 
 - **Status:** Decided
 - **Decision:** A vector has fixed length after creation and is immutable. Initial bindings are immutable. Vector updates return a new vector of the same length, leaving the original unchanged.
 - **Open point:** Whether length is known at compile time, update syntax, indexing, bounds errors, and storage management remain open. See [core types](CORE-TYPES-PROPOSAL.md).
+
+## DEC-012 — Use zero-based, bounds-checked vector indexing
+
+- **Status:** Decided
+- **Decision:** Vector indices start at zero. For length `n`, valid indices satisfy `0 <= i < n`. Reads and functional updates require bounds checks.
+- **Open point:** Define the error behavior for invalid indices and whether provably invalid constant indices are rejected during compilation. Indexing syntax remains open.
