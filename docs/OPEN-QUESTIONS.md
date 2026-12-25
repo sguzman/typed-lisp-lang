@@ -27,7 +27,7 @@ examples, and update the decision log when the user chooses a direction.
 ## 3. What remains in the explicit type system?
 
 - Which declaration forms require annotations, and what would explicit generic calls look like?
-- Advanced type-system features are deferred. What basic type constructors are needed first?
+- The initial basic types and indexed vectors are selected. What numeric, text, and vector semantics should they have?
 - How should generic functions and types be declared and instantiated?
 - Should pattern matching be exhaustive from the first ADTs?
 - Are `Option` and `Result` sufficient for absence and failure in v1?
