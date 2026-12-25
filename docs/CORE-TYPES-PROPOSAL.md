@@ -47,7 +47,9 @@ Vectors are immutable. An update returns a new vector of the same length, leavin
 ;; changed contains [10, 99, 30]
 ```
 
-Zero-based indexing with bounds checks is proposed. The behavior of an out-of-bounds access remains to be specified.
+Vector indexing is zero-based and bounds-checked. For a vector of length `n`, a valid index satisfies `0 <= i < n`. Empty vectors have no valid indices. The rule applies to reads and functional updates.
+
+The failure behavior for an out-of-bounds index remains open. The compiler could report provably invalid constant indices during checking, with a runtime check for other indices.
 
 An initial contiguous implementation could share storage on reads and copy the element buffer on update. This gives constant-time indexing and linear-time updates. Construction can initialize fresh storage internally before exposing the vector. Memory management and the C representation remain open.
 
