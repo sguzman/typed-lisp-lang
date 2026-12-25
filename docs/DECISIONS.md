@@ -91,3 +91,10 @@ the current plan; it does not prevent a later documented revision.
 - **Decision:** Start with `Int`, `Float`, `Bool`, `String`, `Char`, and `Vector`.
 - **Collection direction:** Use indexed arrays as the initial collection. Linked lists are outside the initial selection.
 - **Open point:** Numeric widths and behavior, character and string representation, vector length and mutation rules, indexing, and literal syntax still need specification. See [core types](CORE-TYPES-PROPOSAL.md).
+
+## DEC-011 — Fix vector length at creation
+
+- **Status:** Decided
+- **Decision:** A vector has fixed length after creation. Whether length is known at compile time remains open.
+- **Immutability proposal:** Prefer immutable values and bindings. Vector updates would return a new vector of the same length. Exact syntax and any future explicit mutation facility remain open.
+- **Open point:** Specify indexing, bounds errors, and storage management. See [core types](CORE-TYPES-PROPOSAL.md).
