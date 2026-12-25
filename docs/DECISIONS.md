@@ -53,15 +53,13 @@ the current plan; it does not prevent a later documented revision.
 - **Open point:** Choose concrete representations only as the first stage is
   implemented.
 
-## DEC-006 — Choose the core type system after guided design
+## DEC-006 — Start with explicit, strict static typing
 
-- **Status:** Partially decided
-- **Decision:** Start with explicit, strict static typing. Revisit inference as the language evolves.
-- **Decision under consideration:** Select between Hindley–Milner inference,
-  bidirectional type checking, or a deliberately smaller alternative.
-- **Reason:** The project wants strong static typing, while the desired amount
-  of inference and advanced features has not been specified.
-- **Open point:** Specify which bindings require annotations, how generic arguments are supplied, and what limited checking or inference is appropriate before committing to an algorithm.
+- **Status:** Decided
+- **Decision:** Use static, strict, fully explicit typing for the initial language.
+- **Direction:** Require programmers to state types at declarations. Define the exact annotation and checking rules as the core grammar is specified.
+- **Scope:** Defer type inference, typeclasses, higher-rank types, dependent types, and other advanced type-system machinery. Revisit them only if a concrete need arises.
+- **Generics:** Interest in generic types remains open. If included in the initial core, use explicit type parameters and decide how callers supply type arguments. No specialization strategy has been selected.
 
 ## DEC-007 — Decide macro phase and hygiene after core typing
 
@@ -83,6 +81,6 @@ the current plan; it does not prevent a later documented revision.
 
 - **Status:** Proposed
 - **Proposal:** Use a bracketed name/type pair such as `[a Int]` or `[b Bool]` for typed bindings. A parameter list could contain pairs, as in `[[a Int] [b Int]]`.
-- **Return type candidate:** An arrow after the parameter list, as in `(fn add [[a Int] [b Int]] -> Int (+ a b))`.
-- **Generic candidate:** An explicit type-parameter list before the value parameters, as in `(fn identity [T] [[x T]] -> T x)`. Generic types are desired for exploration; exact syntax and implementation are open.
+- **Return type candidates:** Place the arrow inside the signature brackets as in `(fn add [[a Int] [b Int] -> Int] (+ a b))`, or after the parameter list as in `(fn add [[a Int] [b Int]] -> Int (+ a b))`.
+- **Generic candidate:** An explicit type-parameter list before the value parameters, as in `(fn identity [T] [[x T] -> T] x)`. Generic types are desired for exploration; exact syntax and implementation are open.
 - **Open point:** Review readability, disambiguation, generic argument passing, and compilation strategy before accepting these forms. Brackets here denote syntax groups and do not settle runtime collection syntax.
