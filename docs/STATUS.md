@@ -1,6 +1,6 @@
 # Project status
 
-**Checkpoint date:** 2026-12-24
+**Checkpoint date:** 2026-12-25
 
 ## Current phase
 
@@ -41,7 +41,7 @@ possible seam, not an accepted representation design.
 
 ## Design decisions still needed
 
-The language name, full grammar, type inference strategy, type constructors,
+The language name, full grammar, detailed type semantics,
 pattern-matching rules, mutation and memory model, macro semantics, module
 system, and CLI are all open. The initial C backend is selected as a working
 plan; its runtime and C ABI are not designed.
@@ -56,8 +56,8 @@ recorded here.
 
 ## Design progress
 
-Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. Advanced type-system machinery is deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. A [core types proposal](CORE-TYPES-PROPOSAL.md) covers scalars and lists for review. No language implementation has been added by this design update.
+Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and indexed `Vector`. See [core types](CORE-TYPES-PROPOSAL.md) and DEC-010. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. No compiler implementation has been added by this design update.
 
 ## Next work
 
-Review the core types proposal, specify annotation and checking rules, settle binding and return syntax, and decide whether simple explicit generics belong in the first version. Record accepted choices before implementing the reader and checker.
+Specify numeric behavior, text and character semantics, and vector length, mutation, and bounds rules. Settle literal and indexing syntax, then define the annotation and checking rules.
