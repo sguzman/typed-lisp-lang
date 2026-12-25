@@ -29,6 +29,7 @@ examples, and update the decision log when the user chooses a direction.
 - Which declaration forms require annotations, and what would explicit generic calls look like?
 - The initial basic types and indexed vectors are selected. What numeric and text semantics should they have?
 - How should generic functions and types be declared and instantiated?
+- What expressions may appear in `assumes`, and how should failed preconditions be reported?
 - Should pattern matching be exhaustive from the first ADTs?
 - Are `Option` and `Result` sufficient for absence and failure in v1?
 
