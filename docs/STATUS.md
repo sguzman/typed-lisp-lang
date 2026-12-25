@@ -56,8 +56,8 @@ recorded here.
 
 ## Design progress
 
-Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and indexed `Vector`. See [core types](CORE-TYPES-PROPOSAL.md) and DEC-010. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. No compiler implementation has been added by this design update.
+Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length indexed `Vector`. See [core types](CORE-TYPES-PROPOSAL.md) and DEC-010. Immutable values are preferred, with functional vector updates proposed. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. No compiler implementation has been added by this design update.
 
 ## Next work
 
-Specify numeric behavior, text and character semantics, and vector length, mutation, and bounds rules. Settle literal and indexing syntax, then define the annotation and checking rules.
+Specify numeric behavior, text and character semantics, and vector update and bounds rules. Settle literal and indexing syntax, then define the annotation and checking rules.
