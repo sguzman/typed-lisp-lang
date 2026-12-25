@@ -34,7 +34,7 @@ examples, and update the decision log when the user chooses a direction.
 
 ## 4. What runtime behavior matters?
 
-- With fixed-length immutable vectors selected, what update syntax and bounds behavior should be used?
+- With fixed-length immutable vectors and zero-based bounds-checked indexing selected, what update syntax and bounds-error behavior should be used?
 - What should users expect for memory ownership and reclamation?
 - Are closures, recursion, tail calls, and first-class functions core needs?
 - Should generated executables be self-contained, or may they depend on a
