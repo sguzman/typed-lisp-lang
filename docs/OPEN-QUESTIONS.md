@@ -27,14 +27,14 @@ examples, and update the decision log when the user chooses a direction.
 ## 3. What remains in the explicit type system?
 
 - Which declaration forms require annotations, and what would explicit generic calls look like?
-- The initial basic types and indexed vectors are selected. What numeric, text, and vector semantics should they have?
+- The initial basic types and indexed vectors are selected. What numeric and text semantics should they have?
 - How should generic functions and types be declared and instantiated?
 - Should pattern matching be exhaustive from the first ADTs?
 - Are `Option` and `Result` sufficient for absence and failure in v1?
 
 ## 4. What runtime behavior matters?
 
-- Should values be immutable by default, and how is mutation written?
+- Immutable values are preferred. How should functional updates work, and is explicit mutation needed?
 - What should users expect for memory ownership and reclamation?
 - Are closures, recursion, tail calls, and first-class functions core needs?
 - Should generated executables be self-contained, or may they depend on a
