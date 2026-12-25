@@ -20,7 +20,7 @@ Here the signature groups parameters and the result type. An arrow after the par
 
 The initial baseline is static, strict, and fully explicit typing. The proposed declarations show parameter types, result types, and binding types written out. The precise rules for annotations and expression checking still need a specification.
 
-The [core types proposal](CORE-TYPES-PROPOSAL.md) describes candidate scalar types, immutable lists, and other compound types. Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
+The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and indexed `Vector`. The [core types design](CORE-TYPES-PROPOSAL.md) records the selection and open semantic and syntax questions. Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
 
 ```lisp
 (fn identity [T] [[x T] -> T]
@@ -43,8 +43,7 @@ No macro system or macro phase is decided yet.
 ## Unresolved syntax and semantics
 
 - What counts as a call, special form, and value expression?
-- Are lists, vectors, maps, and records all needed in the first language
-  version, and which delimiters should represent them?
+- Which delimiters should represent vector literals and other collections? Maps and linked lists are outside the initial selection.
 - Are function parameter lists bracketed, parenthesized, or both?
 - Which declarations require annotations in the fully explicit core?
 - Are bindings immutable by default? What explicit form introduces mutation?
