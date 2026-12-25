@@ -84,3 +84,10 @@ the current plan; it does not prevent a later documented revision.
 - **Return type candidates:** Place the arrow inside the signature brackets as in `(fn add [[a Int] [b Int] -> Int] (+ a b))`, or after the parameter list as in `(fn add [[a Int] [b Int]] -> Int (+ a b))`.
 - **Generic candidate:** An explicit type-parameter list before the value parameters, as in `(fn identity [T] [[x T] -> T] x)`. Generic types are desired for exploration; exact syntax and implementation are open.
 - **Open point:** Review readability, disambiguation, generic argument passing, and compilation strategy before accepting these forms. Brackets here denote syntax groups and do not settle runtime collection syntax.
+
+## DEC-010 — Select initial basic types and indexed vectors
+
+- **Status:** Decided
+- **Decision:** Start with `Int`, `Float`, `Bool`, `String`, `Char`, and `Vector`.
+- **Collection direction:** Use indexed arrays as the initial collection. Linked lists are outside the initial selection.
+- **Open point:** Numeric widths and behavior, character and string representation, vector length and mutation rules, indexing, and literal syntax still need specification. See [core types](CORE-TYPES-PROPOSAL.md).
