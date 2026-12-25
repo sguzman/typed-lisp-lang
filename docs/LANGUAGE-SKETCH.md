@@ -29,6 +29,10 @@ The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length
 
 The syntax and call-site rules for generics remain open. Type inference, typeclasses, higher-rank types, dependent types, refinements, effects, and ownership or linear types are outside the initial design scope. Revisit them only after the core is established.
 
+## Function preconditions
+
+An `assumes` clause is desired for conditions on function arguments. The [contracts proposal](CONTRACTS-PROPOSAL.md) describes candidate syntax and compile-time and runtime checks. Enforcement details remain open.
+
 ## Macro timing candidate
 
 One candidate is to expand syntactic macros before type checking, then type
@@ -46,6 +50,7 @@ No macro system or macro phase is decided yet.
 - Which syntax should represent vector literals, indexing, and functional updates?
 - Are function parameter lists bracketed, parenthesized, or both?
 - Which declarations require annotations in the fully explicit core?
+- How should `assumes` conditions be enforced when their values are unknown at compile time?
 - What syntax should functional vector updates use, and how should bounds errors be reported? Zero-based bounds-checked indexing is decided.
 - What numeric widths, overflow rules, and floating-point behavior exist?
 - How are strings represented, escaped, concatenated, and formatted?
