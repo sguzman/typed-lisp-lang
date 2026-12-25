@@ -50,4 +50,4 @@ working feature behavior.
 - Most language features remain proposals. Do not infer that a Gemini example
   is part of the accepted grammar.
 
-[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Their semantics and implementation remain open. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
+[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed vector length is decided in DEC-011. Immutable updates are proposed; detailed semantics and implementation remain open. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
