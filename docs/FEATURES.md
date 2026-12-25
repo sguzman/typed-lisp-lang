@@ -28,6 +28,7 @@ working feature behavior.
 | TYPE-008 | Mutation and memory model | Proposed | Observable aliasing, mutation, and reclamation rules are documented |
 | TYPE-009 | Basic scalar types | Decided | Literal types, arithmetic, text behavior, and errors are specified |
 | TYPE-010 | Indexed vectors | Decided | Element typing, indexing, bounds, construction, and mutation rules are specified and checked |
+| TYPE-011 | Function preconditions | Proposed | `assumes` conditions are checked with defined compile-time and runtime behavior |
 | MACRO-001 | Syntactic macros | Proposed | Expansion phase, source mapping, and hygiene behavior are specified |
 | MOD-001 | Modules and imports | Proposed | Module names, visibility, and compilation boundaries are specified |
 | COMP-001 | Lexer and reader/parser | Proposed | Valid forms parse and malformed input gets span-based diagnostics |
