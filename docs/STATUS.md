@@ -1,6 +1,6 @@
 # Project status
 
-**Checkpoint date:** 2026-12-19
+**Checkpoint date:** 2026-12-24
 
 ## Current phase
 
@@ -54,7 +54,10 @@ running the stub, and launching the editor profile. Mark the related feature
 rows **Verified** only after those commands are exercised and their results
 recorded here.
 
+## Design progress
+
+Stage 1 has begun. Explicit, strict static typing is the selected baseline, with evolution left open. Bracketed typed bindings, an arrow for results, and generic signatures are under discussion. No language implementation has been added by this design update.
+
 ## Next work
 
-Begin Stage 1 with a short guided design session. Start with user goals and
-tradeoffs, then update this status and the decision log as choices are made.
+Review binding and return syntax, decide which declarations require annotations, and choose the initial scope of generics. Record accepted choices before implementing the reader and checker.
