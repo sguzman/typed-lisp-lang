@@ -1,58 +1,33 @@
 # Language sketch
 
-This document preserves the initial design conversation as a set of
-illustrative candidates. The examples are **not accepted grammar** and cannot
-be compiled by the current V stub.
+This sketch records the current direction and candidate syntax. Examples are not accepted grammar and cannot be compiled by the current V stub.
 
 ## Surface direction
 
-The language is intended to keep parenthesized S-expressions while using
-readable names such as `fn`, `let`, `struct`, `enum`, and `match` instead of
-older Lisp conventions. The colon form `name: Type` is a candidate for type
-annotations. Parentheses are the current syntax direction; the exact roles of
-`[]`, `{}`, quoting, and literals remain undecided.
-
-Illustrative sketch:
+Use parenthesized S-expressions and readable forms such as `fn`, `let`, `struct`, `enum`, and `match`. Bracketed name/type pairs are the current syntax proposal. The role of brackets in runtime collections remains open.
 
 ```lisp
-;; Candidate algebraic data type syntax
-(enum Option [T]
-  (Some T)
-  (None))
+(fn add [[a Int] [b Int] -> Int]
+  (+ a b))
 
-;; Candidate product type syntax
-(struct User
-  [id: Int
-   name: String
-   email: (Option String)])
-
-;; Candidate typed function and pattern matching syntax
-(fn greet [user: User] -> String
-  (match user.email
-    [(Some addr) (fmt "Hi {}, sent to {}" user.name addr)]
-    [(None)      (fmt "Hi {}" user.name)]))
-
-;; Candidate immutable local binding
-(let msg (greet (User 1 "Ada" (None))))
+(let [answer Int] (add 20 22))
+(let [active Bool] true)
 ```
 
-This sketch is useful for discussing shape and readability only. It leaves
-questions about constructor syntax, record field access, type application,
-function calls, formatting, and expression return values unanswered.
+Here the signature groups parameters and the result type. An arrow after the parameter group remains another candidate. Neither spelling is final.
 
-## Candidate type-system capabilities
+## Type-system direction
 
-- Statically check function arguments, local bindings, and results.
-- Provide algebraic data types, including product and sum types.
-- Support generic type parameters.
-- Check `match` expressions for missing cases.
-- Prefer explicit `Option` and `Result` types over implicit null values.
+The initial baseline is static, strict, and fully explicit typing. The proposed declarations show parameter types, result types, and binding types written out. The precise rules for annotations and expression checking still need a specification.
 
-These are design targets to investigate, not implemented features. The
-inference strategy (Hindley–Milner, bidirectional checking, or a carefully
-scoped combination) has not been selected. Higher-rank types, traits or
-typeclasses, refinement types, effects, and ownership or linear types are
-future research topics rather than v1 requirements.
+Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
+
+```lisp
+(fn identity [T] [[x T] -> T]
+  x)
+```
+
+The syntax and call-site rules for generics remain open. Type inference, typeclasses, higher-rank types, dependent types, refinements, effects, and ownership or linear types are outside the initial design scope. Revisit them only after the core is established.
 
 ## Macro timing candidate
 
@@ -71,7 +46,7 @@ No macro system or macro phase is decided yet.
 - Are lists, vectors, maps, and records all needed in the first language
   version, and which delimiters should represent them?
 - Are function parameter lists bracketed, parenthesized, or both?
-- How much type inference is desired, and which annotations are required?
+- Which declarations require annotations in the fully explicit core?
 - Are bindings immutable by default? What explicit form introduces mutation?
 - What numeric widths, overflow rules, and floating-point behavior exist?
 - How are strings represented, escaped, concatenated, and formatted?
@@ -82,22 +57,3 @@ No macro system or macro phase is decided yet.
 Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) to work through these in small,
 guided decisions rather than treating this draft as a specification.
 
-## Explicit typing and bracketed bindings
-
-The current direction is explicit, strict static typing for the first version, with room to evolve. The annotation rules and syntax below remain candidates for review.
-
-```lisp
-(fn add [[a Int] [b Int]] -> Int
-  (+ a b))
-
-(let [answer Int] (add 20 22))
-
-(fn identity [T] [[x T]] -> T
-  x)
-```
-
-A typed binding pairs a name with its type. The outer brackets group value parameters, and the arrow introduces the result type. In the generic example, `[T]` introduces a type parameter in the signature. These examples are not accepted grammar. Whether local bindings always require annotations and whether calls require explicit type arguments remain open.
-
-An alternative result spelling is `(fn add [[a Int] [b Int]] Int (+ a b))`. The arrow makes the result easier to identify when signatures grow. Compare both forms before fixing the grammar.
-
-For an initial generic design, consider first-order type parameters and a small set of generic data types and functions. Checking generic definitions once and specializing at use sites is one possible C-backend strategy. Specialization can increase compilation time and output size as distinct instantiations grow. Measure those costs on representative programs before choosing a backend strategy. Runtime representation and separate compilation remain open.
