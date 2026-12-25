@@ -56,8 +56,8 @@ recorded here.
 
 ## Design progress
 
-Stage 1 has begun. Explicit, strict static typing is the selected baseline, with evolution left open. Bracketed typed bindings, an arrow for results, and generic signatures are under discussion. No language implementation has been added by this design update.
+Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. Advanced type-system machinery is deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. No language implementation has been added by this design update.
 
 ## Next work
 
-Review binding and return syntax, decide which declarations require annotations, and choose the initial scope of generics. Record accepted choices before implementing the reader and checker.
+Specify the core annotation and checking rules, settle binding and return syntax, and decide whether simple explicit generics belong in the first version. Record accepted choices before implementing the reader and checker.
