@@ -20,7 +20,7 @@ Here the signature groups parameters and the result type. An arrow after the par
 
 The initial baseline is static, strict, and fully explicit typing. The proposed declarations show parameter types, result types, and binding types written out. The precise rules for annotations and expression checking still need a specification.
 
-Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
+The [core types proposal](CORE-TYPES-PROPOSAL.md) describes candidate scalar types, immutable lists, and other compound types. Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
 
 ```lisp
 (fn identity [T] [[x T] -> T]
