@@ -11,7 +11,7 @@ The initial type set has been selected. Types remain static, strict, and fully e
 | `Bool` | Boolean | Literal spelling is proposed as `true` and `false` |
 | `String` | Text | Encoding, representation and indexing |
 | `Char` | Character | Whether a character is a Unicode scalar value, and literal syntax |
-| `(Vector T)` | Indexed sequence of elements of type `T` | Length changes, mutation, bounds behavior and representation |
+| `(Vector T)` | Indexed sequence of elements of type `T` | Indexing syntax, bounds behavior and representation |
 
 ## Numeric and text proposals
 
@@ -35,7 +35,21 @@ The following syntax is illustrative and remains open for review.
 
 A vector containing both `Int` and `Bool` values is rejected when its element type is `Int`. A built-in parameterized vector type can be supported without committing to user-defined generic functions.
 
-Consider zero-based indexing and checked bounds. Decide whether vectors have fixed length or can grow, whether element updates mutate or produce a new vector, and how out-of-bounds access is reported. A growable vector and a fixed-size array have different length guarantees. Memory management and the C representation remain open.
+Vectors have fixed length after creation. Their length may be chosen at runtime.
+
+The proposed default is immutable values. An update would return a new vector of the same length, leaving the original unchanged. This rule would also apply to nested vectors. The exact update syntax and whether any explicit mutation facility is needed remain open.
+
+```lisp
+(let [original (Vector Int)] (vector Int 10 20 30))
+(let [changed (Vector Int)] (updated original 1 99))
+;; Proposed behavior
+;; original remains [10, 20, 30]
+;; changed contains [10, 99, 30]
+```
+
+Consider zero-based indexing with bounds checks. The behavior of an out-of-bounds access remains to be specified.
+
+An initial contiguous implementation could share storage on reads and copy the element buffer on update. This gives constant-time indexing and linear-time updates. Construction can initialize fresh storage internally before exposing the vector. Memory management and the C representation remain open.
 
 ## Outside the initial selection
 
