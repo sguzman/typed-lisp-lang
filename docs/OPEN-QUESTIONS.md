@@ -26,8 +26,7 @@ examples, and update the decision log when the user chooses a direction.
 
 ## 3. What does “heavily typed” mean here?
 
-- Is the priority strong guarantees, expressive types, helpful errors, or
-  minimizing annotations?
+- How should explicit, strict typing handle local bindings and generic calls?
 - Should the first system be intentionally simple, or should it reserve room
   for typeclasses, higher-rank types, effects, or refinement types?
 - How should generic functions and types be declared and instantiated?
