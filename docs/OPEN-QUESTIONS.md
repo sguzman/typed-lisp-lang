@@ -24,11 +24,10 @@ examples, and update the decision log when the user chooses a direction.
 - Which forms should be expressions that return values?
 - How should comments, strings, symbols, and numeric literals work?
 
-## 3. What does “heavily typed” mean here?
+## 3. What remains in the explicit type system?
 
-- How should explicit, strict typing handle local bindings and generic calls?
-- Should the first system be intentionally simple, or should it reserve room
-  for typeclasses, higher-rank types, effects, or refinement types?
+- Which declaration forms require annotations, and what would explicit generic calls look like?
+- Advanced type-system features are deferred. What basic type constructors are needed first?
 - How should generic functions and types be declared and instantiated?
 - Should pattern matching be exhaustive from the first ADTs?
 - Are `Option` and `Result` sufficient for absence and failure in v1?
