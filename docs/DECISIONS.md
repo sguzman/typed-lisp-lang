@@ -102,11 +102,18 @@ the current plan; it does not prevent a later documented revision.
 
 - **Status:** Decided
 - **Decision:** Vector indices start at zero. For length `n`, valid indices satisfy `0 <= i < n`. Reads and functional updates require bounds checks.
-- **Open point:** Define the error behavior for invalid indices and whether provably invalid constant indices are rejected during compilation. Indexing syntax remains open.
+- **Failure behavior:** An invalid index at runtime aborts the running process. Indexing syntax and the diagnostic format remain open.
 
 ## DEC-013 — Add function argument conditions
 
 - **Status:** Proposed
 - **Direction:** Provide an `assumes` clause for conditions on function arguments.
 - **Proposed behavior:** Check Boolean preconditions at compile time when their truth is established by simple evaluation. Check at runtime when the outcome is unknown.
-- **Open point:** Final syntax, allowed expressions, and failure behavior remain open. See the [contracts proposal](CONTRACTS-PROPOSAL.md).
+- **Failure behavior:** A failed runtime precondition aborts the running process. A proven false condition should be a compilation error.
+- **Open point:** Final syntax, allowed expressions, diagnostic format, and the extent of compile-time evaluation remain open. See the [contracts proposal](CONTRACTS-PROPOSAL.md).
+
+## DEC-014 — Distinguish integer overflow policies by type
+
+- **Status:** Decided
+- **Decision:** Provide different integer types for checked and non-checking overflow behavior.
+- **Open point:** Choose names, widths, conversion rules, and exact non-checking semantics. Wrapping is recommended.
