@@ -29,6 +29,7 @@ working feature behavior.
 | TYPE-009 | Basic scalar types | Decided | Literal types, arithmetic, text behavior, and errors are specified |
 | TYPE-010 | Indexed vectors | Decided | Element typing, indexing, bounds, construction, and mutation rules are specified and checked |
 | TYPE-011 | Function preconditions | Proposed | `assumes` conditions are checked with defined compile-time and runtime behavior |
+| TYPE-012 | Integer overflow policies | Decided | Distinct types for checked and non-checking arithmetic; names and semantics remain open |
 | MACRO-001 | Syntactic macros | Proposed | Expansion phase, source mapping, and hygiene behavior are specified |
 | MOD-001 | Modules and imports | Proposed | Module names, visibility, and compilation boundaries are specified |
 | COMP-001 | Lexer and reader/parser | Proposed | Valid forms parse and malformed input gets span-based diagnostics |
@@ -51,4 +52,4 @@ working feature behavior.
 - Most language features remain proposals. Do not infer that a Gemini example
   is part of the accepted grammar.
 
-[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed-length immutable vectors and functional updates are decided in DEC-011. Zero-based, bounds-checked indexing is decided in DEC-012. Update syntax, bounds-error behavior, and implementation remain open. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
+[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed-length immutable vectors and functional updates are decided in DEC-011. Zero-based, bounds-checked indexing is decided in DEC-012. Runtime bounds failures abort the process. Update syntax, diagnostic format, and implementation remain open. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
