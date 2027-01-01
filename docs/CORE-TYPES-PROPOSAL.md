@@ -55,4 +55,4 @@ An initial contiguous implementation could share storage on reads and copy the e
 
 ## Outside the initial selection
 
-`Unit`, linked lists, pairs, options, results, and maps are outside the selected initial set. They can be reconsidered later. Records, enums, function types and user-defined generics remain separate design decisions.
+Structs, enums, generic types, options, results and tuples are desired. Sized signed and unsigned integers and refinement types are also desired. Their exact rules and implementation order remain open. Linked lists and maps have not been selected. See [feature selections](FEATURE-SELECTION.md).
