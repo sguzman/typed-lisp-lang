@@ -20,15 +20,15 @@ working feature behavior.
 | LANG-004 | Literal and collection syntax | Proposed | Literal forms and collection delimiters are specified and parsed |
 | TYPE-001 | Static type checking | Decided | Well-typed examples pass and documented ill-typed examples fail |
 | TYPE-002 | Explicit typing policy | Decided | Explicit typing policy selected; declaration and checking rules still need specification |
-| TYPE-003 | Product types / records | Proposed | Construction, field access, and type errors are specified |
-| TYPE-004 | Sum types / ADTs | Proposed | Constructors and representation rules are specified and checked |
+| TYPE-003 | Product types / records | Decided | Construction, field access, and type errors are specified |
+| TYPE-004 | Sum types / ADTs | Decided | Constructors and representation rules are specified and checked |
 | TYPE-005 | Generic types and functions | Proposed | Type parameter scope and application are specified and checked |
-| TYPE-006 | Exhaustive pattern matching | Proposed | Missing and redundant cases are diagnosed |
-| TYPE-007 | Option and Result types | Proposed | Error/absence behavior is specified without implicit null |
+| TYPE-006 | Exhaustive pattern matching | Decided | Missing and redundant cases are diagnosed |
+| TYPE-007 | Option and Result types | Decided | Error/absence behavior is specified without implicit null |
 | TYPE-008 | Mutation and memory model | Proposed | Observable aliasing, mutation, and reclamation rules are documented |
 | TYPE-009 | Basic scalar types | Decided | Literal types, arithmetic, text behavior, and errors are specified |
 | TYPE-010 | Indexed vectors | Decided | Element typing, indexing, bounds, construction, and mutation rules are specified and checked |
-| TYPE-011 | Function preconditions | Proposed | `assumes` conditions are checked with defined compile-time and runtime behavior |
+| TYPE-011 | Function contracts | Proposed | `requires` and `ensures` checking rules and failure behavior are specified |
 | TYPE-012 | Integer overflow policies | Decided | Distinct types for checked and non-checking arithmetic; names and semantics remain open |
 | MACRO-001 | Syntactic macros | Proposed | Expansion phase, source mapping, and hygiene behavior are specified |
 | MOD-001 | Modules and imports | Proposed | Module names, visibility, and compilation boundaries are specified |
@@ -52,4 +52,4 @@ working feature behavior.
 - Most language features remain proposals. Do not infer that a Gemini example
   is part of the accepted grammar.
 
-[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed-length immutable vectors and functional updates are decided in DEC-011. Zero-based, bounds-checked indexing is decided in DEC-012. Runtime bounds failures abort the process. Update syntax, diagnostic format, and implementation remain open. DEC-006 records the fully explicit baseline. Advanced type-system features are deferred. Bracketed bindings, return-arrow placement, and generic signatures remain proposals in LANGUAGE-SKETCH.md. No type checking or generics have been implemented.
+[Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed-length immutable vectors and functional updates are decided in DEC-011. Zero-based, bounds-checked indexing is decided in DEC-012. Runtime bounds failures abort the process. Update syntax, diagnostic format, and implementation remain open. DEC-006 records the fully explicit baseline. Additional desired and tentative features are recorded in [feature selections](FEATURE-SELECTION.md). Bracketed bindings and return-arrow placement remain proposals in LANGUAGE-SKETCH.md. Generic types are desired; syntax remains open. No type checking or generics have been implemented.
