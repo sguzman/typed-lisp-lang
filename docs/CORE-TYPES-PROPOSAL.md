@@ -15,7 +15,7 @@ The initial type set has been selected. Types remain static, strict, and fully e
 
 ## Numeric and text proposals
 
-- Consider signed 64-bit integers with checked overflow and binary64 floating point.
+- Provide distinct integer types for checked and non-checking overflow behavior. Type names and widths remain open. Wrapping arithmetic is the recommended definition for the non-checking type. Consider 64-bit widths and binary64 floating point.
 - Require explicit conversions between integer and floating-point values. Conversion and exceptional-value behavior need specification.
 - Consider UTF-8 for strings and Unicode scalar values for characters. Specify how text operations handle byte offsets and character boundaries.
 
@@ -49,7 +49,7 @@ Vectors are immutable. An update returns a new vector of the same length, leavin
 
 Vector indexing is zero-based and bounds-checked. For a vector of length `n`, a valid index satisfies `0 <= i < n`. Empty vectors have no valid indices. The rule applies to reads and functional updates.
 
-The failure behavior for an out-of-bounds index remains open. The compiler could report provably invalid constant indices during checking, with a runtime check for other indices.
+A runtime bounds failure aborts the running process. The compiler can report provably invalid constant indices during checking. The diagnostic format remains open.
 
 An initial contiguous implementation could share storage on reads and copy the element buffer on update. This gives constant-time indexing and linear-time updates. Construction can initialize fresh storage internally before exposing the vector. Memory management and the C representation remain open.
 
