@@ -20,18 +20,18 @@ Here the signature groups parameters and the result type. An arrow after the par
 
 The initial baseline is static, strict, and fully explicit typing. The proposed declarations show parameter types, result types, and binding types written out. The precise rules for annotations and expression checking still need a specification.
 
-The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length indexed `Vector`. Vectors and bindings are immutable. Vector updates produce a new vector of the same length. Indexing is zero-based and bounds-checked. Update syntax and bounds-error behavior remain open. The [core types design](CORE-TYPES-PROPOSAL.md) records the selection and open semantic and syntax questions. Product types, sum types, exhaustive matching, `Option`, and `Result` remain candidates. Generic types are of interest, with their initial scope still undecided. If generics are included, explicit type parameters are the starting proposal.
+The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length indexed `Vector`. Vectors and bindings are immutable. Vector updates produce a new vector of the same length. Indexing is zero-based and bounds-checked. Update syntax and the bounds diagnostic format remain open. The [core types design](CORE-TYPES-PROPOSAL.md) records the selection and open semantic and syntax questions. Structs, enums, exhaustive matching, `Option`, `Result`, and generic types are desired. Their implementation order remains open. Explicit type parameters are the starting proposal.
 
 ```lisp
 (fn identity [T] [[x T] -> T]
   x)
 ```
 
-The syntax and call-site rules for generics remain open. Type inference, typeclasses, higher-rank types, dependent types, refinements, effects, and ownership or linear types are outside the initial design scope. Revisit them only after the core is established.
+The syntax and call-site rules for generics remain open. Refinements, traits, ownership, linear types and service requirements are desired or under consideration. Their initial scope remains open. See [feature selections](FEATURE-SELECTION.md).
 
 ## Function preconditions
 
-An `assumes` clause is desired for conditions on function arguments. The [contracts proposal](CONTRACTS-PROPOSAL.md) describes candidate syntax and compile-time and runtime checks. Enforcement details remain open.
+Preconditions and postconditions are desired. `requires` and `ensures` are preferred names for discussion. The [contracts proposal](CONTRACTS-PROPOSAL.md) describes candidate syntax and checking behavior.
 
 ## Macro timing candidate
 
@@ -50,7 +50,7 @@ No macro system or macro phase is decided yet.
 - Which syntax should represent vector literals, indexing, and functional updates?
 - Are function parameter lists bracketed, parenthesized, or both?
 - Which declarations require annotations in the fully explicit core?
-- How should `assumes` conditions be enforced when their values are unknown at compile time?
+- How should `requires` and `ensures` be enforced when their values are unknown at compile time?
 - What syntax should functional vector updates use, and how should bounds errors be reported? Zero-based bounds-checked indexing is decided.
 - What numeric widths, overflow rules, and floating-point behavior exist?
 - How are strings represented, escaped, concatenated, and formatted?
