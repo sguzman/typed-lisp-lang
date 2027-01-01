@@ -107,7 +107,7 @@ the current plan; it does not prevent a later documented revision.
 ## DEC-013 — Add function argument conditions
 
 - **Status:** Proposed
-- **Direction:** Provide an `assumes` clause for conditions on function arguments.
+- **Direction:** Provide function preconditions and postconditions. `requires` and `ensures` are now preferred names for discussion; replacement of `assumes` remains open.
 - **Proposed behavior:** Check Boolean preconditions at compile time when their truth is established by simple evaluation. Check at runtime when the outcome is unknown.
 - **Failure behavior:** A failed runtime precondition aborts the running process. A proven false condition should be a compilation error.
 - **Open point:** Final syntax, allowed expressions, diagnostic format, and the extent of compile-time evaluation remain open. See the [contracts proposal](CONTRACTS-PROPOSAL.md).
@@ -117,3 +117,12 @@ the current plan; it does not prevent a later documented revision.
 - **Status:** Decided
 - **Decision:** Provide different integer types for checked and non-checking overflow behavior.
 - **Open point:** Choose names, widths, conversion rules, and exact non-checking semantics. Wrapping is recommended.
+
+## DEC-015 — Expand the desired feature set
+
+- **Status:** Design direction selected
+- **Decision:** Explore sized signed and unsigned integers, refinements, preconditions and postconditions, structs, enums, exhaustive matching, generic types, traits, methods, options, results, tuples, derivation and compile-time evaluation.
+- **Additional direction:** Typed failures, `defer`, explicit cloning, service requirements through `needs`, C interoperability, performance and developer tooling. WebAssembly is a later target.
+- **Tentative:** Ownership and moves, trait matching rules, namespaces and visibility, error propagation and `provide`. Read-only views and linear resource types are desired. Exceptions are excluded.
+- **Deferred:** Concurrency. Assume single-threaded execution initially.
+- **Open point:** Select a coherent first implementation subset and specify each feature's rules. Earlier deferrals in DEC-006 are superseded for the features selected here. See [feature selections](FEATURE-SELECTION.md).
