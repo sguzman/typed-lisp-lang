@@ -56,10 +56,10 @@ recorded here.
 
 ## Design progress
 
-Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length indexed `Vector`. See [core types](CORE-TYPES-PROPOSAL.md), DEC-010, DEC-011, and DEC-012. Vector indexing is zero-based and bounds-checked. Vectors have fixed length and are immutable. Updates produce a new vector. Initial bindings are immutable. Bracketed bindings, return-arrow placement, and generic signatures remain proposals. An `assumes` clause for function preconditions is requested. Its proposed enforcement is described in [contracts](CONTRACTS-PROPOSAL.md). Runtime precondition and bounds failures abort the running process. Integer types will distinguish overflow policies; names and widths remain open. No compiler implementation has been added by this design update.
+Stage 1 has begun. Static, strict, fully explicit typing is the selected baseline. The initial types are `Int`, `Float`, `Bool`, `String`, `Char`, and fixed-length indexed `Vector`. See [core types](CORE-TYPES-PROPOSAL.md), DEC-010, DEC-011, and DEC-012. Vector indexing is zero-based and bounds-checked. Vectors have fixed length and are immutable. Updates produce a new vector. Initial bindings are immutable. Bracketed bindings and return-arrow placement remain proposals. Generic types are desired, with syntax open. Preconditions and postconditions are desired, with `requires` and `ensures` preferred for discussion. See [contracts](CONTRACTS-PROPOSAL.md). Runtime precondition and bounds failures abort the running process. Integer types will distinguish overflow policies; names and widths remain open. No compiler implementation has been added by this design update.
 
 ## Next work
 
-Specify `assumes` syntax and compile-time evaluation, integer type names and overflow semantics, numeric behavior, text and character semantics, vector update syntax, and bounds-error behavior. Settle literal and indexing syntax, then define the annotation and checking rules.
+Specify refinement and contract checking, including `requires`/`ensures` versus the earlier `assumes` spelling. Choose integer widths and overflow types, then settle the first implementation subset and remaining syntax.
 
-The [Blood feature comparison](BLOOD-FEATURE-COMPARISON.md) is a selection list. Its features have not been adopted as a group.
+[Feature selections](FEATURE-SELECTION.md) records desired, tentative and deferred features from the [Blood comparison](BLOOD-FEATURE-COMPARISON.md). Their implementation order and first-release scope remain open.
