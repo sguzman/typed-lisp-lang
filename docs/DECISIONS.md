@@ -153,3 +153,10 @@ the current plan; it does not prevent a later documented revision.
 - **Decision:** Support explicitly choosing build-time or runtime evaluation for resource-dependent computations where their inputs and capabilities are available.
 - **Proposal:** Evaluate authorized build-time operations, process their results and embed representable values in the target program. Runtime operations use runtime providers.
 - **Open point:** Syntax, capability authorization, dependency tracking, freshness, failure handling and effect limits remain open. See [staged resources](STAGED-RESOURCES-PROPOSAL.md).
+
+## DEC-020 — Cache staged resource snapshots
+
+- **Status:** Design direction selected
+- **Decision:** Reuse successful resource snapshots indefinitely by default. Allow a resource to specify a time-to-live after which a build must retrieve or revalidate it.
+- **Consequence:** Derived artifacts depend on snapshot content. Expiry affects subsequent builds and does not change an existing executable.
+- **Open point:** Syntax, cache identity, refresh controls, authorization and failure policies remain open. See [resource caching](RESOURCE-CACHING-PROPOSAL.md).
