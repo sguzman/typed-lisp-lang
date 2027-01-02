@@ -71,3 +71,7 @@ compare syntax and type-system options before writing a formal grammar.
 - Unchecked contracts may omit runtime checks without a proof. How should this opt-in be spelled and scoped?
 - Should checking policies be selected per clause, function or build?
 - How should runtime refinement construction preserve validity when contract checks are disabled?
+
+### Candidate syntax
+
+Review `requires`/`ensures`, `static-requires`/`static-ensures`, and `unchecked-requires`/`unchecked-ensures` in [contracts](CONTRACTS-PROPOSAL.md). Clause-level spelling is proposed. Decide whether wider policy selection is needed after reviewing these forms.
