@@ -39,3 +39,19 @@ Vector reads and updates remain bounds-checked under DEC-012. A `requires` claus
 - Which expressions are permitted, and how to ensure checks do not introduce side effects.
 - The extent of compile-time evaluation and the diagnostic for a failed precondition.
 - How to format the diagnostic before aborting the process.
+
+## Compile-time and runtime policy
+
+The user wants both compile-time and runtime forms where applicable, with a way to avoid runtime check costs. The following policies and spellings are candidates.
+
+| Policy | Behavior |
+| --- | --- |
+| Checked | Reject known-false conditions during compilation. Check unknown conditions at runtime. |
+| Static only | Require the compiler to establish the condition. Reject when it cannot. No runtime contract check is emitted. |
+| Runtime checks disabled | Preserve compile-time checks, but omit unproved runtime contract checks. This is an explicit trust choice and does not establish the condition. |
+
+The checked policy is the recommended default. Whether to offer static-only and unchecked modes, and whether selection is per clause, function or build, remains open. An unchecked contract cannot justify removing a memory-safety check or treating an unvalidated value as a valid refinement.
+
+Possible spellings are `static-requires` and `static-ensures` for mandatory compile-time proof, and `requires` and `ensures` for checks that may run at runtime. A single syntax with an explicit policy is another option. No spelling is finalized.
+
+Refined values need a separate construction rule. A checked conversion can validate an unknown input at runtime. A static-only conversion rejects inputs that cannot be established at compilation. Disabling runtime contracts alone must not silently create an invalid refined value. Runtime contract failure aborts the process under the selected failure policy.
