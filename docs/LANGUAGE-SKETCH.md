@@ -61,3 +61,23 @@ No macro system or macro phase is decided yet.
 Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) to work through these in small,
 guided decisions rather than treating this draft as a specification.
 
+
+## Compile-time-only functions
+
+The `comp` keyword marks a function whose arguments must all be available during compilation. The compiler evaluates calls and reports an error when an argument is only available at runtime. A result can be used as a constant in runtime code when its type has a runtime representation.
+
+The candidate declaration syntax uses `comp` in place of `fn`.
+
+```lisp
+(comp square [[x Int] -> Int]
+  (* x x))
+
+(let [nine Int] (square 3))  ;; evaluated during compilation
+
+(fn invalid [[x Int] -> Int]
+  (square x))  ;; error when x is available only at runtime
+```
+
+Calls may be nested when every argument is available at compile time. A compile-time-only function has no runtime entry point in this proposal. Availability follows language rules rather than optional optimizer constant folding.
+
+The exact grammar, which ordinary functions can be evaluated, permitted effects, recursion and evaluation budgets, and diagnostics remain open. A conservative starting proposal is deterministic operations with a limit on evaluation work. An evaluation failure is a compilation error.
