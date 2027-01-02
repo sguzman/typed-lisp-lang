@@ -55,3 +55,30 @@ The checked policy is the recommended default. Unchecked mode is now selected in
 Possible spellings are `static-requires` and `static-ensures` for mandatory compile-time proof, and `requires` and `ensures` for checks that may run at runtime. A single syntax with an explicit policy is another option. No spelling is finalized.
 
 Refined values need a separate construction rule. A checked conversion can validate an unknown input at runtime. A static-only conversion rejects inputs that cannot be established at compilation. Disabling runtime contracts alone must not silently create an invalid refined value. Runtime contract failure aborts the process under the selected failure policy.
+
+## Candidate clause syntax
+
+Use the ordinary clause for checked behavior and a visible prefix for other policies.
+
+```lisp
+(fn identity-nonnegative [[x Int] -> Int]
+  (requires (>= x 0))
+  (ensures (>= result 0))
+  x)
+
+(fn static-identity [[x Int] -> Int]
+  (static-requires (>= x 0))
+  (static-ensures (>= result 0))
+  x)
+
+(fn trusted-identity [[x Int] -> Int]
+  (unchecked-requires (>= x 0))
+  (unchecked-ensures (>= result 0))
+  x)
+```
+
+Ordinary clauses check known conditions at compilation and check unresolved conditions at runtime. Static clauses require proof and reject a program when the required condition cannot be established. Static preconditions are obligations at call sites. Static postconditions must hold on every normal return path.
+
+Unchecked clauses opt out of runtime checks without requiring proof. The proposed rule still rejects conditions known to be false during compilation. An unchecked clause does not establish a fact for memory-safety checks or construct a valid refined value. Exact spelling and whether policy can also be selected at function or build level remain open.
+
+The name `result` in a postcondition is a proposed binding for the returned value. All clause examples remain provisional.
