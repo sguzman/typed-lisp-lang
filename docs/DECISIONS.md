@@ -126,3 +126,15 @@ the current plan; it does not prevent a later documented revision.
 - **Tentative:** Ownership and moves, trait matching rules, namespaces and visibility, error propagation and `provide`. Read-only views and linear resource types are desired. Exceptions are excluded.
 - **Deferred:** Concurrency. Assume single-threaded execution initially.
 - **Open point:** Select a coherent first implementation subset and specify each feature's rules. Earlier deferrals in DEC-006 are superseded for the features selected here. See [feature selections](FEATURE-SELECTION.md).
+
+## DEC-016 — Use explicit trait implementations
+
+- **Status:** Decided
+- **Decision:** Types declare their trait implementations explicitly.
+- **Open point:** Implementation syntax, overlap and coherence rules, and how derivation supplies implementations remain to be specified.
+
+## DEC-017 — Support compile-time and runtime checks
+
+- **Status:** Design direction selected
+- **Decision:** Provide compile-time and runtime checking where applicable. Allow a way to avoid runtime contract-checking costs.
+- **Open point:** Decide whether disabling runtime checks requires a static proof or can be an explicit unchecked mode, and how to select the policy. Memory safety and refinement validity need separate guarantees. See [contracts](CONTRACTS-PROPOSAL.md).
