@@ -85,3 +85,5 @@ The exact grammar, which ordinary functions can be evaluated, permitted effects,
 ## Staged resources
 
 An explicit build-time evaluation form could process authorized file or HTTP responses during compilation. The candidate `comptime` expression and phase-specific `needs` providers are described in [staged resources](STAGED-RESOURCES-PROPOSAL.md). Runtime calls remain runtime operations unless explicitly staged.
+
+Resource snapshots could be cached indefinitely by default, with an optional TTL declared on a resource. Expiry is checked when a build needs the resource. See [resource caching](RESOURCE-CACHING-PROPOSAL.md) for candidate syntax and behavior.
