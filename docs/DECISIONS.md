@@ -139,3 +139,10 @@ the current plan; it does not prevent a later documented revision.
 - **Decision:** Provide compile-time and runtime checking where applicable. Allow a way to avoid runtime contract-checking costs.
 - **Unchecked mode:** An explicit opt-in may skip runtime contract checks even when the compiler cannot prove the condition. The programmer accepts that the contract is unverified.
 - **Open point:** Choose syntax, scope and default policy. Define the interaction with memory safety and refinement validity. See [contracts](CONTRACTS-PROPOSAL.md).
+
+## DEC-018 — Add compile-time-only functions
+
+- **Status:** Decided in principle
+- **Decision:** Add the `comp` keyword for functions whose calls require compile-time-available arguments. Evaluate calls during compilation.
+- **Consequence:** A runtime-only argument is a compile error, even if the function would ignore it. Evaluated results may be used in runtime code when representable there.
+- **Open point:** Final declaration grammar, evaluation limits, permitted operations and compile-time value representation remain open. See [language sketch](LANGUAGE-SKETCH.md).
