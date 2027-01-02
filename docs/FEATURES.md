@@ -53,3 +53,5 @@ working feature behavior.
   is part of the accepted grammar.
 
 [Core types](CORE-TYPES-PROPOSAL.md) records the selected scalar types and indexed vectors. Fixed-length immutable vectors and functional updates are decided in DEC-011. Zero-based, bounds-checked indexing is decided in DEC-012. Runtime bounds failures abort the process. Update syntax, diagnostic format, and implementation remain open. DEC-006 records the fully explicit baseline. Additional desired and tentative features are recorded in [feature selections](FEATURE-SELECTION.md). Bracketed bindings and return-arrow placement remain proposals in LANGUAGE-SKETCH.md. Generic types are desired; syntax remains open. No type checking or generics have been implemented.
+
+`DEC-018` selects compile-time-only functions with the `comp` keyword. The [language sketch](LANGUAGE-SKETCH.md) describes the candidate syntax. No compiler support exists yet.
