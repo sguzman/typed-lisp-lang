@@ -42,7 +42,7 @@ Vector reads and updates remain bounds-checked under DEC-012. A `requires` claus
 
 ## Compile-time and runtime policy
 
-The user wants both compile-time and runtime forms where applicable, with a way to avoid runtime check costs. The following policies and spellings are candidates.
+The user wants both compile-time and runtime forms where applicable, with a way to avoid runtime check costs. The following policies describe the selected direction and remaining candidates. Spellings remain open.
 
 | Policy | Behavior |
 | --- | --- |
@@ -50,7 +50,7 @@ The user wants both compile-time and runtime forms where applicable, with a way 
 | Static only | Require the compiler to establish the condition. Reject when it cannot. No runtime contract check is emitted. |
 | Runtime checks disabled | Preserve compile-time checks, but omit unproved runtime contract checks. This is an explicit trust choice and does not establish the condition. |
 
-The checked policy is the recommended default. Whether to offer static-only and unchecked modes, and whether selection is per clause, function or build, remains open. An unchecked contract cannot justify removing a memory-safety check or treating an unvalidated value as a valid refinement.
+The checked policy is the recommended default. Unchecked mode is now selected in principle. It may omit runtime contract checks even when the compiler cannot prove the condition. The programmer accepts that the condition is unverified. Whether to offer a static-only mode and whether selection is per clause, function or build remain open. An unchecked contract cannot justify removing a memory-safety check or treating an unvalidated value as a valid refinement.
 
 Possible spellings are `static-requires` and `static-ensures` for mandatory compile-time proof, and `requires` and `ensures` for checks that may run at runtime. A single syntax with an explicit policy is another option. No spelling is finalized.
 
