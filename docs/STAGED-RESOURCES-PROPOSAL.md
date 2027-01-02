@@ -13,14 +13,14 @@ The same computation may instead run at runtime when it depends on runtime input
 The following examples are schematic. Resource APIs and exact declaration syntax are not finalized.
 
 ```lisp
-(fn highest-points [] -> (Result Int FetchError)
+(fn highest-points [-> (Result Int FetchError)]
   (needs Http)
-  (highest-story-points (fetch-top-stories)))
+  (fetch-and-max-points))
 
 (let [snapshot (Result Int FetchError)]
   (comptime (highest-points)))
 
-(fn current-highest [] -> (Result Int FetchError)
+(fn current-highest [-> (Result Int FetchError)]
   (needs Http)
   (highest-points))
 ```
