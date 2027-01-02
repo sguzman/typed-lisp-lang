@@ -146,3 +146,10 @@ the current plan; it does not prevent a later documented revision.
 - **Decision:** Add the `comp` keyword for functions whose calls require compile-time-available arguments. Evaluate calls during compilation.
 - **Consequence:** A runtime-only argument is a compile error, even if the function would ignore it. Evaluated results may be used in runtime code when representable there.
 - **Open point:** Final declaration grammar, evaluation limits, permitted operations and compile-time value representation remain open. See [language sketch](LANGUAGE-SKETCH.md).
+
+## DEC-019 — Explore staged resource evaluation
+
+- **Status:** Design direction selected
+- **Decision:** Support explicitly choosing build-time or runtime evaluation for resource-dependent computations where their inputs and capabilities are available.
+- **Proposal:** Evaluate authorized build-time operations, process their results and embed representable values in the target program. Runtime operations use runtime providers.
+- **Open point:** Syntax, capability authorization, dependency tracking, freshness, failure handling and effect limits remain open. See [staged resources](STAGED-RESOURCES-PROPOSAL.md).
