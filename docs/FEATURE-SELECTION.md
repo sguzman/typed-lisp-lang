@@ -46,3 +46,5 @@ The example syntax is provisional. Arithmetic in the postcondition must follow t
 ## Checking policy under discussion
 
 The user wants compile-time and runtime versions of applicable checks, with an option to avoid runtime checking costs. See [contracts](CONTRACTS-PROPOSAL.md) for proposed modes and the distinction between optional contracts and memory-safety checks. Explicit trait implementations are selected. Their syntax and coherence rules remain open.
+
+Unchecked contracts are explicitly desired as an opt-in. The compiler need not prove a condition before omitting its runtime check in this mode. Violating an unchecked contract may produce incorrect behavior. The policy's spelling and scope remain open. Memory safety and construction of valid refined values need separate rules.
