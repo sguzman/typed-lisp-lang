@@ -67,3 +67,5 @@ Specify refinement and contract checking policies, including unchecked-mode scop
 Compile-time-only functions using `comp` are selected in principle under DEC-018. Their grammar and evaluation limits remain open. No compiler code has been added.
 
 Staged resource evaluation is a design direction under DEC-019. The [proposal](STAGED-RESOURCES-PROPOSAL.md) covers build and runtime providers, dependencies, freshness, failures and open safety rules. No resource evaluator has been implemented.
+
+Staged resource caching has a design direction under DEC-020. [The cache proposal](RESOURCE-CACHING-PROPOSAL.md) specifies indefinite reuse by default and optional TTLs. Cache keys, controls and storage remain to be specified. No cache implementation exists.
