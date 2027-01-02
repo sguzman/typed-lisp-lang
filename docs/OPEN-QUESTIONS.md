@@ -29,7 +29,7 @@ examples, and update the decision log when the user chooses a direction.
 - Which declaration forms require annotations, and what would explicit generic calls look like?
 - The initial basic types and indexed vectors are selected. What numeric and text semantics should they have?
 - How should generic functions and types be declared and instantiated?
-- Should trait implementations be explicit or structural? How should ownership and read-only views work?
+- How should explicit trait implementations handle overlap and derivation? How should ownership and read-only views work?
 - What expressions may appear in `requires` and `ensures`? What should happen when a refinement or contract cannot be proved statically?
 - Should pattern matching be exhaustive from the first ADTs?
 - Are `Option` and `Result` sufficient for absence and failure in v1?
@@ -65,3 +65,9 @@ examples, and update the decision log when the user chooses a direction.
 Start by ranking the goals in section 1, then settle on two or three tiny
 example programs that represent the intended style. Use those examples to
 compare syntax and type-system options before writing a formal grammar.
+
+## Check policies
+
+- Should a runtime-check opt-out require a static proof, or should an explicitly unchecked contract mode also exist?
+- Should checking policies be selected per clause, function or build?
+- How should runtime refinement construction preserve validity when contract checks are disabled?
