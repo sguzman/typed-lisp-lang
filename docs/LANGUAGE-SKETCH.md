@@ -81,3 +81,7 @@ The candidate declaration syntax uses `comp` in place of `fn`.
 Calls may be nested when every argument is available at compile time. A compile-time-only function has no runtime entry point in this proposal. Availability follows language rules rather than optional optimizer constant folding.
 
 The exact grammar, which ordinary functions can be evaluated, permitted effects, recursion and evaluation budgets, and diagnostics remain open. A conservative starting proposal is deterministic operations with a limit on evaluation work. An evaluation failure is a compilation error.
+
+## Staged resources
+
+An explicit build-time evaluation form could process authorized file or HTTP responses during compilation. The candidate `comptime` expression and phase-specific `needs` providers are described in [staged resources](STAGED-RESOURCES-PROPOSAL.md). Runtime calls remain runtime operations unless explicitly staged.
