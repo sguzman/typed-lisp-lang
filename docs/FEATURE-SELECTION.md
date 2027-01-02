@@ -50,3 +50,5 @@ The user wants compile-time and runtime versions of applicable checks, with an o
 Unchecked contracts are explicitly desired as an opt-in. The compiler need not prove a condition before omitting its runtime check in this mode. Violating an unchecked contract may produce incorrect behavior. The policy's spelling and scope remain open. Memory safety and construction of valid refined values need separate rules.
 
 Compile-time-only functions are selected in principle under `comp`. All arguments must be available during compilation. See DEC-018 and the [language sketch](LANGUAGE-SKETCH.md) for candidate syntax.
+
+Explicitly staged resource operations are desired. A build may evaluate authorized resources and embed processed results, while runtime calls use runtime resources. See DEC-019 and [staged resources](STAGED-RESOURCES-PROPOSAL.md) for the proposed rules and open questions.
