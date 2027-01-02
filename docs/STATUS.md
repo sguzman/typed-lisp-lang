@@ -63,3 +63,5 @@ Stage 1 has begun. Static, strict, fully explicit typing is the selected baselin
 Specify refinement and contract checking policies, including unchecked-mode scope and `requires`/`ensures` syntax. Choose integer widths and overflow types, then settle the first implementation subset and remaining syntax.
 
 [Feature selections](FEATURE-SELECTION.md) records desired, tentative and deferred features from the [Blood comparison](BLOOD-FEATURE-COMPARISON.md). Their implementation order and first-release scope remain open.
+
+Compile-time-only functions using `comp` are selected in principle under DEC-018. Their grammar and evaluation limits remain open. No compiler code has been added.
