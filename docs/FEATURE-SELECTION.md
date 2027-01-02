@@ -5,10 +5,10 @@ These are design directions for Typed Lisp. Selection means the feature is wante
 ## Selected directions
 
 - Sized signed and unsigned integers, with distinct checked and non-checking overflow policies. Widths, names, conversions and non-checking semantics still need specification.
-- Refinement types for subsets of a base type, including ranges and predicates such as evenness. Compile-time enforcement is desired. The policy for values not provable at compile time remains open.
+- Refinement types for subsets of a base type, including ranges and predicates such as evenness. Compile-time and runtime checking are desired. The policy for values not provable at compile time and the ability to disable runtime checks remain open.
 - Function preconditions and postconditions, with `requires` and `ensures` as the current preferred names. These describe entry and exit conditions. Either can be checked statically when provable or at runtime otherwise. Whether to replace the earlier `assumes` spelling is open.
 - Structs, enums, exhaustive pattern matching, generic types, methods, options, results and tuples.
-- Traits for shared operations that types implement. Explicit implementations versus structural matching remains undecided.
+- Traits for shared operations with explicit implementations. Types declare which traits they implement.
 - Derivation for operations such as debug display, copy, clone and possibly JSON serialization. Copy must respect the eventual ownership rules.
 - Compile-time constant evaluation, including chains of computations. Evaluation limits, allowed operations and diagnostics remain open.
 - Explicit cloning, typed failures, and `defer` for cleanup.
@@ -25,7 +25,7 @@ These are design directions for Typed Lisp. Selection means the feature is wante
 
 ## Deferred and open
 
-Concurrency is deferred. Assume single-threaded execution for the initial design. Closures, incremental compilation and specific trait implementations have not been selected. Choose the implementation order after specifying a coherent core.
+Concurrency is deferred. Assume single-threaded execution for the initial design. Closures, incremental compilation and the syntax and coherence rules for trait implementations have not been selected. Choose the implementation order after specifying a coherent core.
 
 ## Examples for discussion
 
@@ -42,3 +42,7 @@ Concurrency is deferred. Assume single-threaded execution for the initial design
 ```
 
 The example syntax is provisional. Arithmetic in the postcondition must follow the selected overflow rules. See [the Blood comparison](BLOOD-FEATURE-COMPARISON.md) for the feature IDs.
+
+## Checking policy under discussion
+
+The user wants compile-time and runtime versions of applicable checks, with an option to avoid runtime checking costs. See [contracts](CONTRACTS-PROPOSAL.md) for proposed modes and the distinction between optional contracts and memory-safety checks. Explicit trait implementations are selected. Their syntax and coherence rules remain open.
