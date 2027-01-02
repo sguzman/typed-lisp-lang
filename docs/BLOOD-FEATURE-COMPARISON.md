@@ -16,7 +16,7 @@ Sources include the [Blood language guide](https://github.com/anomalyco/blood/bl
 | B06 | Structs and enums with payloads | Desired |
 | B07 | Exhaustive pattern matching and guards | Desired exhaustive matching; guards open |
 | B08 | Generic functions and types | Desired generic types; functions and syntax open |
-| B09 | Traits and derived implementations | Desired; explicit implementation versus structural matching open |
+| B09 | Traits and derived implementations | Explicit trait implementations selected; rules open |
 | B10 | Methods and field access | Desired; syntax open |
 | B11 | Closures and function values | Undecided |
 | B12 | Tuples, Option and Result | Desired |
