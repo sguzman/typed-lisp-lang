@@ -58,7 +58,7 @@ The rule describes successful evaluation. An unhandled evaluation failure, missi
 
 The evaluator can postpone an operation until its input values are available. Dependent operations wait for their inputs. Independent operations need no specified relative order unless the program or provider establishes one. The initial design can evaluate sequentially.
 
-Track resource dependencies so a build system can identify affected results. File contents can be hashed. Remote responses require an explicit freshness policy, such as a pinned snapshot, a user-requested refresh or a documented cache lifetime. A URL alone does not identify immutable content. Reproducible builds require fixed inputs or recorded snapshots.
+Track resource dependencies so a build system can identify affected results. File contents can be hashed. Resource snapshots are retained indefinitely by default in the proposed design. A resource can declare a freshness duration. See [resource caching](RESOURCE-CACHING-PROPOSAL.md) for refresh and invalidation rules. A URL alone does not identify immutable content. Reproducible builds require fixed inputs or recorded snapshots.
 
 Reading can still be nondeterministic. Clocks, random sources, environment variables, changing files and HTTP responses may produce different values on another build. Record relevant provenance without recording secrets. Avoid placing credentials or sensitive response content in artifacts or logs.
 
@@ -74,6 +74,6 @@ An explicit build-time write may be non-repeatable or irreversible. The behavior
 
 - Final syntax for `comptime`, phase-specific providers and capability declarations.
 - Which resource operations may be used at build time and how authorization is configured.
-- Dependency identity, caching, refresh, offline builds and reproducibility defaults.
+- Cache identity details, refresh tooling, offline builds and reproducibility defaults.
 - Which types may be lifted, how values are serialized, and how diagnostics retain provenance.
 - Whether explicit build-time writes belong in a later version.
