@@ -68,6 +68,6 @@ compare syntax and type-system options before writing a formal grammar.
 
 ## Check policies
 
-- Should a runtime-check opt-out require a static proof, or should an explicitly unchecked contract mode also exist?
+- Unchecked contracts may omit runtime checks without a proof. How should this opt-in be spelled and scoped?
 - Should checking policies be selected per clause, function or build?
 - How should runtime refinement construction preserve validity when contract checks are disabled?
